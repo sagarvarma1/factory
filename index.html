@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drone Factory Tour Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Sora:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body class="map-only">
+    <div class="atmo"></div>
+    <header id="heroPanel" class="hero panel">
+      <p class="eyebrow">Virtual Production Walkthrough</p>
+      <h1>Drone Factory Tour Tool</h1>
+      <p class="hero-copy">
+        Learn how a real drone factory runs, then step through each production station in order.
+        This prototype is source-backed and beginner-friendly.
+      </p>
+      <div class="hero-actions">
+        <button id="startTour" class="btn btn-primary">Start Guided Tour</button>
+        <button id="resetTour" class="btn btn-ghost">Reset Progress</button>
+      </div>
+      <div class="progress-wrap" aria-live="polite">
+        <div class="progress-head">
+          <span id="progressLabel">0 / 8 stations completed</span>
+          <span id="modePill" class="mode-pill">Free Explore</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="route-panel panel">
+        <div class="route-head">
+          <div>
+            <h2>Factory Floor Map</h2>
+            <p class="section-copy">Click stations on the route line to jump around the factory.</p>
+          </div>
+        </div>
+        <p id="mapEntryHint" class="map-entry-hint">Click any station to open the full tour view.</p>
+        <div class="map-wrap" role="application" aria-label="Interactive factory station map">
+          <svg
+            id="stationLines"
+            class="station-lines"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          ></svg>
+          <div id="stationMap" class="station-map"></div>
+        </div>
+        <p class="map-help">Red = active station, gray = visited.</p>
+      </section>
+
+      <section class="detail-panel panel">
+        <div class="detail-header">
+          <div>
+            <p id="stationOrder" class="station-order"></p>
+            <h2 id="stationTitle"></h2>
+          </div>
+        </div>
+
+        <p id="stationSummary" class="summary"></p>
+
+        <div class="detail-grid">
+          <article>
+            <h3>What Happens</h3>
+            <ul id="whatHappens"></ul>
+          </article>
+          <article>
+            <h3>People</h3>
+            <ul id="people"></ul>
+          </article>
+          <article>
+            <h3>Equipment</h3>
+            <ul id="equipment"></ul>
+          </article>
+          <article>
+            <h3>Quality Gates</h3>
+            <ul id="qualityGates"></ul>
+          </article>
+        </div>
+      </section>
+
+      <aside class="evidence-panel panel">
+        <h2>Why This Station Exists</h2>
+        <div class="video-placeholder">VIDEO HERE</div>
+        <ul id="evidenceList" class="evidence-list"></ul>
+        <details class="glossary-details">
+          <summary>Glossary</summary>
+          <ul id="glossaryList" class="glossary-list"></ul>
+        </details>
+        <details class="source-details">
+          <summary>Additional Reading</summary>
+          <ul id="sourceLibrary" class="source-list"></ul>
+        </details>
+      </aside>
+    </main>
+
+    <div class="station-nav" aria-label="Station navigation controls">
+      <button id="openMap" class="btn btn-ghost">Map</button>
+      <button id="prevStation" class="btn btn-ghost">Previous</button>
+      <button id="nextStation" class="btn btn-ghost">Next</button>
+    </div>
+  </body>
+</html>
